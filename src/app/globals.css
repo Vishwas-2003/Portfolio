@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080d18;
+  --color-surface: #0f1626;
+  --color-line: #1e293f;
+  --color-ink: #eef2f9;
+  --color-muted: #9aa7bd;
+  --color-accent: #4cc9f0;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-bg); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@utility container-page { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+@utility card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 1rem; }
+@utility chip { border: 1px solid var(--color-line); border-radius: 999px; padding: 0.25rem 0.7rem; font-size: 0.8125rem; color: var(--color-muted); }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 0.6rem; padding: 0.7rem 1.15rem; font-size: 0.9rem; font-weight: 500;
+  border: 1px solid var(--color-line); transition: border-color .2s, background-color .2s;
+  &:hover { border-color: var(--color-accent); }
+}
+@utility btn-primary {
+  background: var(--color-accent); color: #04121a; border-color: var(--color-accent);
+  &:hover { background: #7ad6f4; }
+}
+@utility field {
+  width: 100%; background: var(--color-bg); border: 1px solid var(--color-line);
+  border-radius: 0.6rem; padding: 0.7rem 0.85rem; font-size: 0.95rem;
+  &[aria-invalid="true"] { border-color: #fb7185; }
+}
+
+.hero-glow { background: radial-gradient(60rem 30rem at 70% -10%, rgb(76 201 240 / 0.10), transparent 70%); }
+.rise { animation: rise .7s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .reveal { animation: none; }
+}
